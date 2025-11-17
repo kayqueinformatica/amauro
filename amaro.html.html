@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Amaro Imports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  body{
+    margin:0;
+    background:#000;
+    color:#fff;
+    font-family:'Montserrat', sans-serif;
+  }
+
+  /* NAV */
+  nav{
+    background:#111;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    border-bottom:1px solid #333;
+  }
+  nav input{
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    width:250px;
+  }
+  nav .cart{
+    cursor:pointer;
+    position:relative;
+  }
+  #cartCount{
+    position:absolute;
+    top:-5px;
+    right:-10px;
+    background:red;
+    padding:2px 6px;
+    border-radius:50%;
+    font-size:12px;
+  }
+
+  /* BANNER */
+  .banner{
+    width:100%;
+    height:300px;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .banner img{
+    max-width:350px;
+    width:80%;
+  }
+
+  /* GRID */
+  .secao{
+    padding:40px 20px;
+  }
+  .secao h2{
+    margin-bottom:20px;
+    border-left:5px solid #fff;
+    padding-left:10px;
+    text-transform:uppercase;
+  }
+
+  .produtos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:20px;
+  }
+  .card{ position:relative;
+    background:#111;
+    padding:15px;
+    border-radius:8px;
+    border:1px solid #333;
+    cursor:pointer;
+    transition:0.3s;
+  }
+  .card:hover{
+    transform:scale(1.03);
+    border-color:#fff;
+  }
+  .card img{
+  width:100%;
+  height:240px;
+  border-radius:5px;
+  background:#111;
+  border:1px solid #444;
+  object-fit:cover;
+}
+.card{
+  border:1px solid #444;
+  border-radius:10px;
+  padding:15px;
+}
+
+  .card h4{
+    margin:15px 0 5px;
+  }
+
+  /* MODAL */
+  #modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+  }
+  .modal-content{
+    background:#111;
+    padding:20px;
+    width:90%;
+    max-width:400px;
+    border-radius:10px;
+    text-align:center;
+  }
+  .modal-content img{
+    width:100%;
+    border-radius:8px;
+  }
+  .close{
+    float:right;
+    cursor:pointer;
+    font-size:22px;
+  }
+
+  /* CARRINHO LATERAL */
+  #cartPanel{
+    position:fixed;
+    right:-400px;
+    top:0;
+    width:350px;
+    height:100%;
+    background:#111;
+    border-left:2px solid #333;
+    padding:20px;
+    transition:0.4s;
+    z-index:3000;
+    overflow-y:auto;
+  }
+ </style>
+</head>
+<body>
+
+<nav>
+  <div style="font-size:22px; font-weight:800;">AMARO IMPORTS</div>
+  <input type="text" id="search" placeholder="Pesquisar...">
+  <div class="cart" id="cartIcon">🛒 <span id="cartCount">0</span></div>
+</nav>
+
+<div class="banner">
+  <img src="banner.png" onerror="this.style.opacity='0'" alt="Banner Amaro Imports">
+</div>
+
+<section class="secao">
+  <h2>Bonés</h2>
+  <div class="produtos">
+    <div class="card" data-nome="Boné 1" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="bone1.png" onerror="this.style.opacity='0'">
+      <h4>Boné 1</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+    <div class="card" data-nome="Boné 2" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="bone2.png" onerror="this.style.opacity='0'">
+      <h4>Boné 2</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+    <div class="card" data-nome="Boné 3" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="bone3.png" onerror="this.style.opacity='0'">
+      <h4>Boné 3</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+    <div class="card" data-nome="Boné 4" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="bone4.png" onerror="this.style.opacity='0'">
+      <h4>Boné 4</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <h2>Relógios</h2>
+  <div class="produtos">
+    <div class="card" data-nome="Relógio 1" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="relogio1.png" onerror="this.style.opacity='0'">
+      <h4>Relógio 1</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+    <div class="card" data-nome="Relógio 2" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="relogio2.png" onerror="this.style.opacity='0'">
+      <h4>Relógio 2</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+    <div class="card" data-nome="Relógio 3" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="relogio3.png" onerror="this.style.opacity='0'">
+      <h4>Relógio 3</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <h2>Óculos</h2>
+  <div class="produtos">
+    <div class="card" data-nome="Óculos 1" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="oculos1.png" onerror="this.style.opacity='0'">
+      <h4>Óculos 1</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+    <div class="card" data-nome="Óculos 2" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="oculos2.png" onerror="this.style.opacity='0'">
+      <h4>Óculos 2</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+    <div class="card" data-nome="Óculos 3" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="oculos3.png" onerror="this.style.opacity='0'">
+      <h4>Óculos 3</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+    <div class="card" data-nome="Óculos 4" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="oculos4.png" onerror="this.style.opacity='0'">
+      <h4>Óculos 4</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+    <div class="card" data-nome="Óculos 5" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="oculos5.png" onerror="this.style.opacity='0'">
+      <h4>Óculos 5</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <h2>Camisas de Time</h2>
+  <div class="produtos">
+    <div class="card" data-nome="Camisa Time 1" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="time1.png" onerror="this.style.opacity='0'">
+      <h4>Time 1</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+    <div class="card" data-nome="Camisa Time 2" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="time2.png" onerror="this.style.opacity='0'">
+      <h4>Time 2</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+    <div class="card" data-nome="Camisa Time 3" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="time3.png" onerror="this.style.opacity='0'">
+      <h4>Time 3</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <h2>Jeans</h2>
+  <div class="produtos">
+    <div class="card" data-nome="Jeans 1" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="jeans1.png" onerror="this.style.opacity='0'">
+      <h4>Jeans 1</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+    <div class="card" data-nome="Jeans 2" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="jeans2.png" onerror="this.style.opacity='0'">
+      <h4>Jeans 2</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <h2>Sapatos</h2>
+  <div class="produtos">
+    <div class="card" data-nome="Sapato 1" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="sapato1.png" onerror="this.style.opacity='0'">
+      <h4>Sapato 1</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+    <div class="card" data-nome="Sapato 2" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="sapato2.png" onerror="this.style.opacity='0'">
+      <h4>Sapato 2</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+    <div class="card" data-nome="Sapato 3" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="sapato3.png" onerror="this.style.opacity='0'">
+      <h4>Sapato 3</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <h2>Camisas</h2>
+  <div class="produtos">
+    <div class="card" data-nome="Camisa 1" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="camisa1.png" onerror="this.style.opacity='0'">
+      <h4>Camisa 1</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+    <div class="card" data-nome="Camisa 2" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="camisa2.png" onerror="this.style.opacity='0'">
+      <h4>Camisa 2</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+    <div class="card" data-nome="Camisa 3" data-preco="99.90" data-img="$1" data-desc="Peça premium com acabamento impecável, design exclusivo e materiais de alta performance.">
+      <img src="camisa3.png" onerror="this.style.opacity='0'">
+      <h4>Camisa 3</h4>
+      <p class="preco">R$ 99,90</p>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div id="modal">
+  <div class="modal-content">
+    <span class="close" id="closeModal">&times;</span>
+    <img id="modalImg">
+    <h3 id="modalNome"></h3>
+    <p id="modalPreco"></p>
+    <p id="modalDesc"></p>
+    <button id="addCart" style="padding:10px 20px; margin-top:10px;">Adicionar ao Carrinho</button>
+  </div>
+</div>
+
+<!-- CARRINHO -->
+<div id="cartPanel">
+  <span id="closeCart" style="font-size:22px; cursor:pointer; float:right;">&times;</span>
+  <h2>Carrinho</h2>
+  <div id="cartItems"></div>
+  <button id="sendWpp" style="padding:10px; width:100%; margin:10px 0; background:#25D366; border:none; color:#000; font-weight:700; border-radius:5px; cursor:pointer;">Finalizar no WhatsApp</button>
+  <h3>Total: R$ <span id="cartTotal">0.00</span></h3>
+</div>
+
+<script>
+let modal = document.getElementById('modal');
+let modalImg = document.getElementById('modalImg');
+let modalNome = document.getElementById('modalNome');
+let modalPreco = document.getElementById('modalPreco');
+let addCart = document.getElementById('addCart');
+let modalDesc = document.getElementById('modalDesc');
+let selectedProduct = {};
+let cart = [];
+
+// ABRIR MODAL
+ document.querySelectorAll('.card').forEach(card =>{
+   card.addEventListener('click', () =>{
+     selectedProduct = {
+       nome: card.dataset.nome,
+       preco: card.dataset.preco,
+       img: card.dataset.img,
+       desc: card.dataset.desc
+     };
+     modalImg.src = selectedProduct.img;
+     modalNome.innerText = selectedProduct.nome;
+     modalPreco.innerText = 'R$ ' + selectedProduct.preco;
+     modalDesc.innerText = selectedProduct.desc;
+     modal.style.display = 'flex';
+   });
+ });
+
+// FECHAR MODAL
+ document.getElementById('closeModal').onclick = () =>{
+   modal.style.display = 'none';
+ };
+
+// ADICIONAR AO CARRINHO
+ addCart.onclick = () =>{
+   cart.push(selectedProduct);
+   atualizarCarrinho();
+   modal.style.display = 'none';
+ };
+
+// ABRIR CARRINHO
+ document.getElementById('cartIcon').onclick = () =>{
+   document.getElementById('cartPanel').style.right = '0';
+ };
+
+// FECHAR CARRINHO
+ document.getElementById('closeCart').onclick = () =>{
+   document.getElementById('cartPanel').style.right = '-400px';
+ };
+
+// ATUALIZAR CARRINHO
+function alterarQtd(i, valor){
+  if(!cart[i].qtd) cart[i].qtd = 1;
+  cart[i].qtd += valor;
+  if(cart[i].qtd < 1) cart[i].qtd = 1;
+  atualizarCarrinho();
+}
+
+function atualizarCarrinho(){
+  document.getElementById('cartCount').innerText = cart.length;
+  let html = '';
+  let total = 0;
+
+  cart.forEach((item, index) =>{
+    html += `<div style='margin-bottom:15px;'>
+      <img onerror="this.style.opacity='0'" src='${item.img}' style='width:60px; border-radius:5px;'>
+      <div>${item.nome} - R$ ${item.preco}</div>
+      <div style='margin-top:5px;'>
+        <button onclick="alterarQtd(${index}, -1)" style='padding:3px 8px;'>-</button>
+        <span style='margin:0 10px;'>${item.qtd || 1}</span>
+        <button onclick="alterarQtd(${index}, 1)" style='padding:3px 8px;'>+</button>
+      </div>
+    </div>`;
+    total += Number(item.preco) * (item.qtd || 1);
+  });
+
+  document.getElementById('cartItems').innerHTML = html;
+  document.getElementById('cartTotal').innerText = total.toFixed(2);
+}
+// ENVIAR PEDIDO PARA WHATSAPP
+ document.getElementById('sendWpp').onclick = () =>{
+   let msg = '*Pedido Amaro Imports*%0A%0A';
+   cart.forEach(item =>{
+     msg += `• ${item.nome} (Qtd: ${item.qtd || 1}) - R$ ${item.preco}%0A`;
+   });
+   msg += `%0ATotal: R$ ${document.getElementById('cartTotal').innerText}%0A%0AObrigado pela preferência!`;
+   window.open(`https://wa.me/5531999999999?text=${msg}`, '_blank');
+ };
+
+// BUSCA
+ document.getElementById('search').addEventListener('input', e=>{
+   let termo = e.target.value.toLowerCase();
+   document.querySelectorAll('.card').forEach(card=>{
+     let nome = card.dataset.nome.toLowerCase();
+     card.style.display = nome.normalize('NFD').replace(/\p{Diacritic}/gu,'').includes(termo) ? 'block' : 'none';
+   });
+ });
+</script>
+
+</body>
+</html>
